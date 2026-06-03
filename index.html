@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevOps Readiness Assessment — Methods</title>
+  <meta name="description" content="A free 5-minute DevOps readiness assessment from Methods. Find out where your engineering or IT team is positioned across delivery, architecture, culture, and AI readiness." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal: #1D9E75;
+      --teal-dark: #0F6E56;
+      --teal-light: #E1F5EE;
+      --teal-text: #085041;
+      --amber: #BA7517;
+      --red: #E24B4A;
+      --gray-50: #F8F8F7;
+      --gray-100: #EFEFED;
+      --gray-200: #D9D9D6;
+      --gray-400: #9A9A96;
+      --gray-700: #3A3A38;
+      --gray-900: #1A1A19;
+      --white: #FFFFFF;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --font: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html { font-family: var(--font); font-size: 16px; color: var(--gray-900); background: var(--gray-50); -webkit-font-smoothing: antialiased; }
+
+    body { min-height: 100vh; display: flex; flex-direction: column; }
+
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-100);
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo { font-size: 15px; font-weight: 600; color: var(--gray-900); letter-spacing: -0.01em; }
+    .logo span { color: var(--teal); }
+    .header-tag { font-size: 12px; color: var(--gray-400); background: var(--gray-100); padding: 4px 10px; border-radius: 20px; }
+
+    main { flex: 1; display: flex; align-items: flex-start; justify-content: center; padding: 2rem 1rem 4rem; }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--gray-100);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 640px;
+      padding: 2rem;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    }
+
+    .intro { margin-bottom: 2rem; }
+    .intro h1 { font-size: 22px; font-weight: 600; color: var(--gray-900); margin-bottom: 0.5rem; letter-spacing: -0.02em; }
+    .intro p { font-size: 14px; color: var(--gray-400); line-height: 1.7; }
+    .intro .badges { display: flex; gap: 8px; margin-top: 1rem; flex-wrap: wrap; }
+    .badge { font-size: 12px; color: var(--teal-text); background: var(--teal-light); padding: 4px 10px; border-radius: 20px; font-weight: 500; }
+
+    .progress-track { height: 4px; background: var(--gray-100); border-radius: 2px; margin-bottom: 1.75rem; }
+    .progress-fill { height: 100%; background: var(--teal); border-radius: 2px; transition: width 0.4s ease; }
+
+    .section-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em;
+      color: var(--teal-text); background: var(--teal-light);
+      padding: 4px 10px; border-radius: 20px; margin-bottom: 1.25rem;
+    }
+    .section-pill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--teal); display: block; }
+
+    .question-text { font-size: 16px; font-weight: 500; color: var(--gray-900); line-height: 1.55; margin-bottom: 1.25rem; }
+
+    .options { display: flex; flex-direction: column; gap: 8px; }
+    .option {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--gray-100);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all 0.15s;
+      font-size: 14px; color: var(--gray-700); line-height: 1.5;
+      background: var(--white);
+      user-select: none;
+    }
+    .option:hover { border-color: var(--gray-200); background: var(--gray-50); }
+    .option.selected { border-color: var(--teal); background: var(--teal-light); color: var(--teal-text); }
+    .option-radio {
+      width: 18px; height: 18px; border-radius: 50%;
+      border: 1.5px solid var(--gray-200);
+      flex-shrink: 0; margin-top: 1px;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.15s;
+    }
+    .option.selected .option-radio { background: var(--teal); border-color: var(--teal); }
+    .option.selected .option-radio::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: white; display: block; }
+
+    .nav {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 2rem; padding-top: 1.5rem;
+      border-top: 1px solid var(--gray-100);
+    }
+    .nav-info { font-size: 13px; color: var(--gray-400); }
+    .btn {
+      padding: 10px 20px; border-radius: var(--radius-md);
+      font-size: 14px; font-weight: 500; cursor: pointer;
+      transition: all 0.15s; border: 1.5px solid var(--gray-200);
+      background: var(--white); color: var(--gray-700);
+      font-family: var(--font);
+    }
+    .btn:hover { background: var(--gray-50); border-color: var(--gray-200); }
+    .btn:disabled { opacity: 0.3; cursor: not-allowed; }
+    .btn.primary { background: var(--teal); border-color: var(--teal); color: white; }
+    .btn.primary:hover { background: var(--teal-dark); border-color: var(--teal-dark); }
+    .btn.primary:disabled { background: var(--teal); opacity: 0.3; }
+
+    /* Results */
+    .results { display: none; }
+    .score-section { text-align: center; padding: 1.5rem 0 2rem; }
+    .score-ring-wrap { position: relative; width: 140px; height: 140px; margin: 0 auto 1.25rem; }
+    .score-ring-wrap svg { transform: rotate(-90deg); }
+    .score-center { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+    .score-num { font-size: 32px; font-weight: 600; color: var(--gray-900); letter-spacing: -0.02em; }
+    .score-unit { font-size: 13px; color: var(--gray-400); }
+    .result-heading { font-size: 20px; font-weight: 600; color: var(--gray-900); margin-bottom: 0.5rem; letter-spacing: -0.01em; }
+    .result-desc { font-size: 14px; color: var(--gray-400); line-height: 1.7; max-width: 480px; margin: 0 auto; }
+
+    .divider { height: 1px; background: var(--gray-100); margin: 1.75rem 0; }
+
+    .cap-section h2 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: var(--gray-400); margin-bottom: 1.25rem; }
+    .cap-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .cap-label { font-size: 13px; color: var(--gray-700); width: 170px; flex-shrink: 0; }
+    .cap-track { flex: 1; height: 6px; background: var(--gray-100); border-radius: 3px; overflow: hidden; }
+    .cap-fill { height: 100%; border-radius: 3px; width: 0; transition: width 0.9s ease; }
+    .cap-pct { font-size: 13px; font-weight: 500; color: var(--gray-700); width: 36px; text-align: right; }
+
+    .cta-box {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-100);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      text-align: center;
+      margin-top: 0.5rem;
+    }
+    .cta-box h3 { font-size: 16px; font-weight: 600; color: var(--gray-900); margin-bottom: 0.4rem; }
+    .cta-box p { font-size: 13px; color: var(--gray-400); line-height: 1.7; margin-bottom: 1.25rem; }
+    .cta-link {
+      display: inline-block; padding: 11px 28px;
+      background: var(--teal); color: white;
+      border-radius: var(--radius-md); font-size: 14px; font-weight: 500;
+      text-decoration: none; transition: background 0.15s;
+    }
+    .cta-link:hover { background: var(--teal-dark); }
+    .restart { display: block; margin: 1.25rem auto 0; font-size: 13px; color: var(--gray-400); cursor: pointer; background: none; border: none; font-family: var(--font); text-decoration: underline; }
+    .restart:hover { color: var(--gray-700); }
+
+    footer {
+      text-align: center; padding: 1.5rem;
+      font-size: 12px; color: var(--gray-400);
+      border-top: 1px solid var(--gray-100);
+      background: var(--white);
+    }
+
+    @media (max-width: 560px) {
+      .card { padding: 1.5rem; }
+      .cap-label { width: 130px; font-size: 12px; }
+      .intro h1 { font-size: 19px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Methods <span>×</span> DevOps</div>
+  <div class="header-tag">Free assessment</div>
+</header>
+
+<main>
+  <div class="card">
+
+    <div id="assessment">
+      <div class="intro">
+        <h1>DevOps Readiness Assessment</h1>
+        <p>Answer 12 questions across six key capability areas to get an indicative picture of where your team is positioned today.</p>
+        <div class="badges">
+          <span class="badge">5 minutes</span>
+          <span class="badge">12 questions</span>
+          <span class="badge">Instant results</span>
+          <span class="badge">No sign-up required</span>
+        </div>
+      </div>
+
+      <div class="progress-track"><div class="progress-fill" id="progress" style="width:0%"></div></div>
+
+      <div id="question-area"></div>
+
+      <div class="nav">
+        <button class="btn" id="back-btn" onclick="navigate(-1)" disabled>Back</button>
+        <span class="nav-info" id="step-info">1 of 12</span>
+        <button class="btn primary" id="next-btn" onclick="navigate(1)" disabled>Next</button>
+      </div>
+    </div>
+
+    <div class="results" id="results">
+      <div class="score-section">
+        <div class="score-ring-wrap">
+          <svg width="140" height="140" viewBox="0 0 140 140" aria-hidden="true">
+            <circle cx="70" cy="70" r="60" fill="none" stroke="#EFEFED" stroke-width="10"/>
+            <circle cx="70" cy="70" r="60" fill="none" stroke="#1D9E75" stroke-width="10" stroke-linecap="round"
+              id="score-arc" stroke-dasharray="376.99" stroke-dashoffset="376.99"
+              style="transition: stroke-dashoffset 1.2s ease;"/>
+          </svg>
+          <div class="score-center">
+            <div class="score-num" id="score-num">0%</div>
+            <div class="score-unit">overall</div>
+          </div>
+        </div>
+        <div class="result-heading" id="result-heading"></div>
+        <div class="result-desc" id="result-desc"></div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="cap-section">
+        <h2>Capability breakdown</h2>
+        <div id="cap-bars"></div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="cta-box">
+        <h3>Want the full picture?</h3>
+        <p>The full Methods DevOps Readiness Assessment gives you a detailed scored view across all capability areas, a facilitated session with your team, and a prioritised roadmap of improvements tailored to your organisation.</p>
+        <a class="cta-link" href="mailto:dan.meineck@methods.co.uk?subject=DevOps Readiness Assessment enquiry">Get in touch with Methods</a>
+      </div>
+
+      <button class="restart" onclick="restart()">Start the assessment again</button>
+    </div>
+
+  </div>
+</main>
+
+<footer>Built by Methods &mdash; based on the research behind <em>Accelerate</em> by Dr Nicole Forsgren, Jez Humble &amp; Gene Kim</footer>
+
+<script>
+const sections = [
+  {
+    name: "Continuous delivery",
+    questions: [
+      {
+        text: "How do you manage code and configuration changes across your team?",
+        options: [
+          { text: "Everything is in version control — code, config, scripts, and infrastructure", score: 3 },
+          { text: "Most code is in version control but config and scripts are managed separately", score: 2 },
+          { text: "We use version control inconsistently across the team", score: 1 },
+          { text: "We don't have a consistent approach to version control", score: 0 }
+        ]
+      },
+      {
+        text: "How do you deploy changes to production?",
+        options: [
+          { text: "Deployments are fully automated and happen frequently with low risk", score: 3 },
+          { text: "We have some automation but deployments still require manual steps", score: 2 },
+          { text: "Most deployments are manual and require significant coordination", score: 1 },
+          { text: "Deployments are infrequent, high-risk events that the team dreads", score: 0 }
+        ]
+      }
+    ]
+  },
+  {
+    name: "Testing and quality",
+    questions: [
+      {
+        text: "How does your team approach automated testing?",
+        options: [
+          { text: "We have comprehensive automated tests that run on every change and give us confidence to deploy", score: 3 },
+          { text: "We have some automated tests but coverage is patchy", score: 2 },
+          { text: "Testing is largely manual and owned by a separate QA function", score: 1 },
+          { text: "We have little to no automated testing in place", score: 0 }
+        ]
+      },
+      {
+        text: "How do you handle change approval before deploying to production?",
+        options: [
+          { text: "Changes are peer-reviewed within the team and can be deployed quickly", score: 3 },
+          { text: "We have a lightweight approval process that doesn't significantly slow us down", score: 2 },
+          { text: "All changes go through a formal change approval board which adds significant delay", score: 1 },
+          { text: "We don't have a consistent change approval process", score: 0 }
+        ]
+      }
+    ]
+  },
+  {
+    name: "Architecture",
+    questions: [
+      {
+        text: "How dependent are your teams on each other to make and deploy changes?",
+        options: [
+          { text: "Teams can deploy changes independently without coordinating with other teams", score: 3 },
+          { text: "We occasionally need to coordinate with other teams for deployments", score: 2 },
+          { text: "Deployments regularly require significant coordination across multiple teams", score: 1 },
+          { text: "Our systems are tightly coupled and changes frequently impact other teams", score: 0 }
+        ]
+      },
+      {
+        text: "How much autonomy do teams have over their tooling and ways of working?",
+        options: [
+          { text: "Teams choose their own tools and processes within agreed guardrails", score: 3 },
+          { text: "Teams have some flexibility but most tooling is centrally mandated", score: 2 },
+          { text: "Tooling and processes are largely dictated centrally with little team input", score: 1 },
+          { text: "Teams have no meaningful say in how they work", score: 0 }
+        ]
+      }
+    ]
+  },
+  {
+    name: "Monitoring and operations",
+    questions: [
+      {
+        text: "How do you monitor the health of your systems and environments?",
+        options: [
+          { text: "We have comprehensive monitoring with proactive alerts that detect issues before users notice", score: 3 },
+          { text: "We have basic monitoring in place but tend to find out about problems reactively", score: 2 },
+          { text: "Monitoring is limited and we often rely on users to report issues", score: 1 },
+          { text: "We have little visibility into system health", score: 0 }
+        ]
+      },
+      {
+        text: "How does your team manage work in progress?",
+        options: [
+          { text: "We actively limit work in progress and use visual tools to manage flow", score: 3 },
+          { text: "We have some visibility of work in progress but no formal limits", score: 2 },
+          { text: "People tend to work on many things simultaneously with limited visibility across the team", score: 1 },
+          { text: "We have little visibility of what is in progress at any given time", score: 0 }
+        ]
+      }
+    ]
+  },
+  {
+    name: "Culture and learning",
+    questions: [
+      {
+        text: "How does your organisation respond when something goes wrong?",
+        options: [
+          { text: "We run blameless post-mortems, share learnings openly, and fix root causes", score: 3 },
+          { text: "We investigate issues but learnings aren't always shared or acted on", score: 2 },
+          { text: "The focus tends to be on fixing symptoms rather than root causes", score: 1 },
+          { text: "Failures are treated as someone's fault and people are reluctant to surface problems", score: 0 }
+        ]
+      },
+      {
+        text: "How well supported are engineers to learn, experiment, and improve?",
+        options: [
+          { text: "Learning is actively encouraged and teams have space to experiment and innovate", score: 3 },
+          { text: "Learning is supported informally but it's largely down to individuals", score: 2 },
+          { text: "There is little time or budget for learning given delivery pressures", score: 1 },
+          { text: "Learning and experimentation are not a priority", score: 0 }
+        ]
+      }
+    ]
+  },
+  {
+    name: "AI readiness",
+    questions: [
+      {
+        text: "How is your team currently using AI tooling in their day-to-day work?",
+        options: [
+          { text: "AI coding assistants and agents are in active use with clear governance around them", score: 3 },
+          { text: "Some engineers use AI tools individually but there is no organisational approach", score: 2 },
+          { text: "There is awareness of AI tooling but little to no adoption yet", score: 1 },
+          { text: "AI tooling is not on the radar for our team", score: 0 }
+        ]
+      },
+      {
+        text: "What guardrails do you have around the use of AI-generated code or content?",
+        options: [
+          { text: "We have clear policies, AI-generated code goes through the same review process as hand-written code, and security risks are understood", score: 3 },
+          { text: "We have some informal guidelines but nothing formal in place", score: 2 },
+          { text: "We haven't addressed this yet but recognise we should", score: 1 },
+          { text: "We have no policies or guidelines around AI use", score: 0 }
+        ]
+      }
+    ]
+  }
+];
+
+let current = 0;
+let answers = sections.map(s => s.questions.map(() => null));
+
+function totalQuestions() { return sections.reduce((a, s) => a + s.questions.length, 0); }
+
+function getSQ(idx) {
+  let count = 0;
+  for (let s = 0; s < sections.length; s++) {
+    for (let q = 0; q < sections[s].questions.length; q++) {
+      if (count === idx) return { s, q };
+      count++;
+    }
+  }
+}
+
+function renderQuestion() {
+  const total = totalQuestions();
+  const { s, q } = getSQ(current);
+  const sec = sections[s];
+  const qdata = sec.questions[q];
+  const sel = answers[s][q];
+
+  document.getElementById('progress').style.width = ((current / total) * 100) + '%';
+  document.getElementById('step-info').textContent = (current + 1) + ' of ' + total;
+  document.getElementById('back-btn').disabled = current === 0;
+  document.getElementById('next-btn').disabled = sel === null;
+  document.getElementById('next-btn').textContent = current === total - 1 ? 'See my results' : 'Next';
+
+  let html = '<div class="section-pill">' + sec.name + '</div>';
+  html += '<div class="question-text">' + qdata.text + '</div>';
+  html += '<div class="options">';
+  qdata.options.forEach((opt, i) => {
+    const cls = sel === i ? ' selected' : '';
+    html += '<div class="option' + cls + '" onclick="selectOpt(' + s + ',' + q + ',' + i + ')" role="button" tabindex="0">';
+    html += '<div class="option-radio"></div>';
+    html += '<span>' + opt.text + '</span>';
+    html += '</div>';
+  });
+  html += '</div>';
+  document.getElementById('question-area').innerHTML = html;
+}
+
+function selectOpt(s, q, i) {
+  answers[s][q] = i;
+  document.getElementById('next-btn').disabled = false;
+  renderQuestion();
+}
+
+function navigate(dir) {
+  const total = totalQuestions();
+  if (dir === 1 && current === total - 1) { showResults(); return; }
+  current = Math.max(0, Math.min(total - 1, current + dir));
+  renderQuestion();
+}
+
+function showResults() {
+  document.getElementById('assessment').style.display = 'none';
+  const resultsEl = document.getElementById('results');
+  resultsEl.style.display = 'block';
+
+  const sectionScores = sections.map((sec, s) => {
+    const max = sec.questions.length * 3;
+    const actual = answers[s].reduce((sum, a, q) => sum + (a !== null ? sec.questions[q].options[a].score : 0), 0);
+    return Math.round((actual / max) * 100);
+  });
+
+  const overall = Math.round(sectionScores.reduce((a, b) => a + b, 0) / sectionScores.length);
+
+  document.getElementById('score-num').textContent = overall + '%';
+  const circumference = 376.99;
+  setTimeout(() => {
+    document.getElementById('score-arc').style.strokeDashoffset = circumference - (overall / 100) * circumference;
+  }, 100);
+
+  const tiers = [
+    { min: 75, heading: 'Strong foundations', desc: 'Your team has solid DevOps practices in place. The full assessment will help identify the remaining gaps and prioritise the improvements that will take you to the next level.' },
+    { min: 50, heading: 'Developing capability', desc: 'You have some good practices in place but there are meaningful gaps holding your team back. A structured assessment and roadmap could have a significant impact on delivery speed and team confidence.' },
+    { min: 25, heading: 'Early stage', desc: 'There are significant opportunities to improve across most capability areas. The right foundations will make a material difference to how effectively your team can deliver and operate.' },
+    { min: 0, heading: 'Significant opportunity ahead', desc: 'Your team is at the start of the DevOps journey. Building the right foundations now will have a transformative effect on delivery performance, stability, and team wellbeing.' }
+  ];
+
+  const tier = tiers.find(t => overall >= t.min);
+  document.getElementById('result-heading').textContent = tier.heading;
+  document.getElementById('result-desc').textContent = tier.desc;
+
+  let barsHtml = '';
+  sections.forEach((sec, i) => {
+    const score = sectionScores[i];
+    const color = score >= 75 ? '#1D9E75' : score >= 50 ? '#BA7517' : '#E24B4A';
+    barsHtml += '<div class="cap-row">';
+    barsHtml += '<div class="cap-label">' + sec.name + '</div>';
+    barsHtml += '<div class="cap-track"><div class="cap-fill" data-w="' + score + '" style="background:' + color + '"></div></div>';
+    barsHtml += '<div class="cap-pct">' + score + '%</div>';
+    barsHtml += '</div>';
+  });
+  document.getElementById('cap-bars').innerHTML = barsHtml;
+
+  setTimeout(() => {
+    document.querySelectorAll('.cap-fill').forEach(el => { el.style.width = el.dataset.w + '%'; });
+  }, 200);
+}
+
+function restart() {
+  current = 0;
+  answers = sections.map(s => s.questions.map(() => null));
+  document.getElementById('assessment').style.display = 'block';
+  document.getElementById('results').style.display = 'none';
+  document.getElementById('progress').style.width = '0%';
+  renderQuestion();
+}
+
+renderQuestion();
+</script>
+</body>
+</html>
